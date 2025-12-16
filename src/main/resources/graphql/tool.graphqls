@@ -1,0 +1,36 @@
+type Tool {
+  id: ID!
+  toolName: String!
+  tag: String
+  imageUrl: String
+  building: PlaceBuilding
+  room: PlaceRoom
+  cupboard: PlaceCupboard
+  drawer: PlaceDrawer
+}
+
+input CreateToolInput {
+  toolName: String!
+  tag: String
+  imageUrl: String
+  buildingId: ID
+  roomId: ID
+  cupboardId: ID
+  drawerId: ID
+}
+
+input UpdateToolInput {
+  toolName: String
+  tag: String
+  imageUrl: String
+  buildingId: ID
+  roomId: ID
+  cupboardId: ID
+  drawerId: ID
+}
+
+type Mutation {
+  createTool(input: CreateToolInput!): Tool!
+  updateTool(id: ID!, input: UpdateToolInput!): Tool!
+  deleteTool(id: ID!): Boolean!
+}

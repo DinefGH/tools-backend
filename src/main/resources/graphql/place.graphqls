@@ -1,0 +1,38 @@
+type PlaceBuilding {
+  id: ID!
+  name: String!
+  tag: String
+  imageUrl: String
+  rooms: [PlaceRoom!]!
+}
+
+type PlaceRoom {
+  id: ID!
+  name: String!
+  tag: String
+  imageUrl: String
+  building: PlaceBuilding!
+  cupboards: [PlaceCupboard!]!
+}
+
+type PlaceCupboard {
+  id: ID!
+  name: String!
+  tag: String
+  imageUrl: String
+  room: PlaceRoom!
+  drawers: [PlaceDrawer!]!
+}
+
+type PlaceDrawer {
+  id: ID!
+  name: String!
+  tag: String
+  imageUrl: String
+  cupboard: PlaceCupboard!
+}
+
+type Query {
+  buildings: [PlaceBuilding!]!
+  building(id: ID!): PlaceBuilding
+}
