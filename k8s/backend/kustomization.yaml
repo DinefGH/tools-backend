@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: tools
+
+resources:
+  - backend.yaml
+
+secretGenerator:
+  - name: backend-secret
+    envs:
+      - backend.env
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+images:
+  - name: tools-backend
+    newName: tools-backend
+    newTag: 0.0.8

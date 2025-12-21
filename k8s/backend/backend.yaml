@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tools
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector:
+    app: tools-backend
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tools-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tools-backend
+  template:
+    metadata:
+      labels:
+        app: tools-backend
+    spec:
+      containers:
+        - name: tools-backend
+          image: tools-backend:0.0.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: mgmt
+              containerPort: 8081
+
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "k8s"
+
+          # DB + weitere Secrets kommen aus einer lokalen env-Datei (nicht ins Git)
+          envFrom:
+            - secretRef:
+                name: backend-secret
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: mgmt
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 6
+
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: mgmt
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+
+          startupProbe:
+            httpGet:
+              path: /actuator/health
+              port: mgmt
+            periodSeconds: 5
+            failureThreshold: 30

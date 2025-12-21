@@ -31,3 +31,5 @@ build/
 
 ### VS Code ###
 .vscode/
+k8s/postgres/postgres.env
+k8s/backend/backend.env

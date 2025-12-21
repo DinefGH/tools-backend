@@ -30,9 +30,72 @@ type PlaceDrawer {
   tag: String
   imageUrl: String
   cupboard: PlaceCupboard!
+  tools: [Tool!]!   # benötigt dein DrawerGqlService
 }
 
 type Query {
+  # Buildings
   buildings: [PlaceBuilding!]!
   building(id: ID!): PlaceBuilding
+
+  # Rooms
+  rooms: [PlaceRoom!]!
+  room(id: ID!): PlaceRoom
+
+  # Cupboards
+  cupboards: [PlaceCupboard!]!
+  cupboard(id: ID!): PlaceCupboard
+
+  # Drawers
+  drawers: [PlaceDrawer!]!
+  drawer(id: ID!): PlaceDrawer
+}
+
+input BuildingInput {
+  name: String!
+  tag: String
+  imageUrl: String
+}
+
+input RoomInput {
+  name: String!
+  tag: String
+  imageUrl: String
+  buildingId: ID!
+}
+
+input CupboardInput {
+  name: String!
+  tag: String
+  imageUrl: String
+  roomId: ID!
+}
+
+input DrawerInput {
+  name: String!
+  tag: String
+  imageUrl: String
+  cupboardId: ID!
+}
+
+extend type Mutation {
+  # Buildings
+  createBuilding(input: BuildingInput!): PlaceBuilding!
+  updateBuilding(id: ID!, input: BuildingInput!): PlaceBuilding!
+  deleteBuilding(id: ID!): Boolean!
+
+  # Rooms
+  createRoom(input: RoomInput!): PlaceRoom!
+  updateRoom(id: ID!, input: RoomInput!): PlaceRoom!
+  deleteRoom(id: ID!): Boolean!
+
+  # Cupboards
+  createCupboard(input: CupboardInput!): PlaceCupboard!
+  updateCupboard(id: ID!, input: CupboardInput!): PlaceCupboard!
+  deleteCupboard(id: ID!): Boolean!
+
+  # Drawers
+  createDrawer(input: DrawerInput!): PlaceDrawer!
+  updateDrawer(id: ID!, input: DrawerInput!): PlaceDrawer!
+  deleteDrawer(id: ID!): Boolean!
 }
