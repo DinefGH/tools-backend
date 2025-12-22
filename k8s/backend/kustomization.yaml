@@ -5,6 +5,7 @@ namespace: tools
 
 resources:
   - backend.yaml
+  - uploads-pvc.yaml
 
 secretGenerator:
   - name: backend-secret
@@ -17,4 +18,4 @@ generatorOptions:
 images:
   - name: tools-backend
     newName: tools-backend
-    newTag: 0.0.8
+    newTag: 0.0.13
